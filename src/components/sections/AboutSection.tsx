@@ -12,9 +12,9 @@ export function AboutSection() {
             data-reveal-delay="120"
           >
             <div className="relative w-64 h-64 md:w-80 md:h-80">
-              <div className="absolute inset-0 bg-secondary rounded-2xl" />
-              <div className="absolute inset-4 bg-muted rounded-xl flex items-center justify-center overflow-hidden">
-                <span className="text-6xl text-muted-foreground">👤</span>
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-secondary/20 to-muted rounded-full blur-2xl" />
+              <div className="absolute inset-2 bg-muted rounded-full border-2 border-primary/30 flex items-center justify-center overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.35)]">
+                <span className="text-6xl md:text-7xl text-muted-foreground/80">👤</span>
               </div>
             </div>
           </div>

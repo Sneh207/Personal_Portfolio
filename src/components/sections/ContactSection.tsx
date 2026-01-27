@@ -6,9 +6,9 @@ const linkedinUrl = "https://linkedin.com";
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-24 min-h-screen flex items-center bg-secondary/30 scroll-mt-16">
+    <section id="contact" className="py-16 lg:py-20 bg-secondary/20 scroll-mt-16">
       <div className="container">
-        <div className="text-center max-w-2xl mx-auto space-y-6">
+        <div className="text-center max-w-2xl mx-auto space-y-4">
           <h2
             data-reveal
             className="text-2xl md:text-3xl font-bold text-foreground reveal-item"
@@ -18,7 +18,7 @@ export function ContactSection() {
           <p
             data-reveal
             data-reveal-delay="120"
-            className="text-muted-foreground reveal-item"
+            className="text-muted-foreground reveal-item leading-relaxed"
           >
             Whether it’s a new product idea, collaboration, or just to say hi — I’d
             love to hear from you.
@@ -27,7 +27,7 @@ export function ContactSection() {
         <div
           data-reveal
           data-reveal-delay="200"
-          className="flex flex-wrap justify-center items-center gap-6 mt-12 reveal-item"
+          className="flex flex-wrap justify-center items-center gap-6 mt-10 reveal-item"
         >
           <a
             href={`mailto:${contactEmail}`}

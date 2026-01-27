@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Menu, X, Sun, Moon, Download } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/useTheme";
 import logo from "@/assets/logo.png";
@@ -115,14 +115,10 @@ export function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/95 backdrop-blur-sm border-b border-border"
-          : "bg-transparent"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border transition-colors duration-300"
     >
-      <div className="container mx-auto">
-        <div className="flex items-center justify-between h-16">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center h-16 pt-2 -ml-6">
           {/* Logo */}
           <a
             href="#home"
@@ -130,17 +126,17 @@ export function Navbar() {
               e.preventDefault();
               handleNavClick("#home");
             }}
-            className="flex items-center gap-2 group"
+            className="flex items-center gap-2 group mr-auto"
           >
             <img 
               src={logo} 
               alt="Sneh Logo" 
-              className="h-24 w-auto transition-transform duration-300 group-hover:scale-105"
+              className="h-[170px] w-auto transition-transform duration-300 group-hover:scale-105"
             />
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-1 ml-8">
             {navLinks.map((link) => (
               <Button
                 key={link.href}
@@ -154,26 +150,12 @@ export function Navbar() {
           </div>
 
           {/* Right side */}
-          <div className="flex-1 flex justify-end items-center gap-2">
-            <div className="hidden md:flex items-center gap-1">
-              {navLinks.map((link) => (
-                <Button
-                  key={link.href}
-                  variant={activeSection === link.href.slice(1) ? "navActive" : "nav"}
-                  size="sm"
-                  onClick={() => handleNavClick(link.href)}
-                >
-                  {link.label}
-                </Button>
-              ))}
-            </div>
-
+          <div className="flex items-center gap-2">
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="ml-2"
             >
               {theme === "light" ? (
                 <Moon className="h-5 w-5" />
